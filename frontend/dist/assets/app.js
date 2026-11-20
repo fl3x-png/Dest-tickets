@@ -46897,7 +46897,7 @@ function App() {
             /* @__PURE__ */ jsxs("div", { children: [
               /* @__PURE__ */ jsx("div", { className: "preview-caption", children: "\u041F\u0420\u0415\u0414\u041F\u0420\u041E\u0421\u041C\u041E\u0422\u0420 \u0411\u0418\u041B\u0415\u0422\u0410" }),
               /* @__PURE__ */ jsx(TicketPreview, { event: chosen, name: names.split("\n")[0]?.trim() || "\u0418\u043C\u044F \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0430", number: batch && batch.tickets[0]?.event_id === Number(selected) ? batch.tickets[0].number : "1" }),
-              /* @__PURE__ */ jsx("p", { className: "preview-note", children: "\u0422\u0435\u043A\u0443\u0449\u0438\u0439 \u043C\u0430\u043A\u0435\u0442 PDF. \u0414\u0430\u043D\u043D\u044B\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u044F\u044E\u0442\u0441\u044F \u043F\u0440\u0438 \u0432\u044B\u0431\u043E\u0440\u0435 \u043C\u0435\u0440\u043E\u043F\u0440\u0438\u044F\u0442\u0438\u044F \u0438 \u0432\u0432\u043E\u0434\u0435 \u0438\u043C\u0435\u043D\u0438. \u0414\u043E \u0432\u044B\u0434\u0430\u0447\u0438 \u043D\u043E\u043C\u0435\u0440 \u043F\u043E\u043A\u0430\u0437\u0430\u043D \u0434\u043B\u044F \u043F\u0440\u0438\u043C\u0435\u0440\u0430." }),
+              /* @__PURE__ */ jsx("p", { className: "preview-note", children: "\u0414\u0430\u043D\u043D\u044B\u0435 \u0432 \u044D\u0441\u043A\u0438\u0437\u0435 \u043E\u0431\u043D\u043E\u0432\u043B\u044F\u044E\u0442\u0441\u044F \u043F\u0440\u0438 \u0432\u044B\u0431\u043E\u0440\u0435 \u043C\u0435\u0440\u043E\u043F\u0440\u0438\u044F\u0442\u0438\u044F \u0438 \u0432\u0432\u043E\u0434\u0435 \u0438\u043C\u0435\u043D\u0438. \u0414\u043E \u0432\u044B\u0434\u0430\u0447\u0438 \u043D\u043E\u043C\u0435\u0440 \u043F\u043E\u043A\u0430\u0437\u0430\u043D \u0434\u043B\u044F \u043F\u0440\u0438\u043C\u0435\u0440\u0430." }),
               batch ? /* @__PURE__ */ jsxs("section", { className: "panel success", children: [
                 /* @__PURE__ */ jsxs("div", { className: "success-title", children: [
                   /* @__PURE__ */ jsx(Check, { size: 20 }),
@@ -47175,14 +47175,14 @@ function TicketPreview({ event, name, number }) {
   const nameLines = wrap(name, 315, 23, 700, "italic");
   const addressLines = wrap(address, 236, 14, 400, "normal");
   return /* @__PURE__ */ jsxs("div", { className: "current-ticket-preview", children: [
-    /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 850 478", role: "img", "aria-label": `\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0431\u0438\u043B\u0435\u0442\u0430 \u2116 ${number}: ${name}`, children: [
-      /* @__PURE__ */ jsx("image", { href: "/api/ticket-assets/final-ticket.png", width: "850", height: "478", preserveAspectRatio: "none" }),
+    !event && name === "\u0418\u043C\u044F \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0430" ? /* @__PURE__ */ jsx("img", { className: "ticket-preview-page", src: "/api/ticket-assets/preview-example.png", width: "1254", height: "706", alt: "\u041E\u0431\u0440\u0430\u0437\u0435\u0446 \u0438\u043C\u0435\u043D\u043D\u043E\u0433\u043E \u0431\u0438\u043B\u0435\u0442\u0430" }) : /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 850 478", role: "img", "aria-label": `\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0431\u0438\u043B\u0435\u0442\u0430 \u2116 ${number}: ${name}`, children: [
+      /* @__PURE__ */ jsx("image", { href: "/api/ticket-assets/preview-front.png", width: "850", height: "478", preserveAspectRatio: "none" }),
       /* @__PURE__ */ jsxs("g", { fill: "#0a2446", fontWeight: "700", children: [
-        /* @__PURE__ */ jsx("text", { x: "349", y: "236", textAnchor: "middle", fontSize: fit(title, 320, 29), children: title }),
+        /* @__PURE__ */ jsx("text", { x: "333", y: "236", textAnchor: "middle", fontSize: fit(title, 320, 29), children: title }),
         nameLines.map((line, i) => /* @__PURE__ */ jsx(
           "text",
           {
-            x: "349",
+            x: "340",
             y: 282 - (nameLines.length - 1 - i) * 22,
             textAnchor: "middle",
             fontStyle: "italic",
@@ -47192,12 +47192,12 @@ function TicketPreview({ event, name, number }) {
           i
         )),
         /* @__PURE__ */ jsx("text", { x: "260", y: "343", fill: "#ab1234", fontSize: fit(when, 232, 23), children: when }),
-        /* @__PURE__ */ jsx("text", { x: "264", y: "369", fontSize: fit(venue, 236, 21), children: venue }),
+        /* @__PURE__ */ jsx("text", { x: "264", y: "373", fontSize: fit(venue, 236, 21), children: venue }),
         addressLines.map((line, i) => /* @__PURE__ */ jsx(
           "text",
           {
             x: "264",
-            y: addressLines.length === 1 ? 389 : 383 + i * 14,
+            y: addressLines.length === 1 ? 390 : 385 + i * 12,
             fontWeight: "400",
             fontSize: fit(line, 236, 14, 400),
             children: line
@@ -47207,13 +47207,16 @@ function TicketPreview({ event, name, number }) {
         /* @__PURE__ */ jsx("text", { x: "715", y: "359", textAnchor: "middle", fontSize: fit(speaker, 224, 23), children: speaker })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 1254 705.75", role: "img", "aria-label": "\u0412\u0442\u043E\u0440\u0430\u044F \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0431\u0438\u043B\u0435\u0442\u0430 \u0441 \u043F\u043E\u043B\u0435\u043C \u0434\u043B\u044F QR-\u043A\u043E\u0434\u0430", children: [
-      /* @__PURE__ */ jsx("rect", { width: "1254", height: "705.75", fill: "#f5f7fa" }),
-      /* @__PURE__ */ jsx("rect", { x: "587", y: "91", width: "80", height: "4", fill: "#ab1234" }),
-      /* @__PURE__ */ jsx("text", { x: "627", y: "150", textAnchor: "middle", fill: "#0a2446", fontWeight: "700", fontSize: "34", children: "QR-\u043A\u043E\u0434" }),
-      /* @__PURE__ */ jsx("rect", { x: "457", y: "260.75", width: "340", height: "340", rx: "14", fill: "white", stroke: "#0a2446", strokeWidth: "1.75" }),
-      /* @__PURE__ */ jsx("image", { x: "482", y: "285.75", width: "290", height: "290", href: "/api/ticket-assets/ticket-qr.png" })
-    ] })
+    /* @__PURE__ */ jsx(
+      "img",
+      {
+        className: "ticket-preview-page",
+        src: "/api/ticket-assets/preview-qr-page.png",
+        width: "1254",
+        height: "706",
+        alt: "\u0412\u0442\u043E\u0440\u0430\u044F \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u044D\u0441\u043A\u0438\u0437\u0430 \u0441 QR-\u043A\u043E\u0434\u043E\u043C"
+      }
+    )
   ] });
 }
 function Login({ onLogin }) {

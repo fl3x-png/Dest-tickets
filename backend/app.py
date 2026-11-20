@@ -343,7 +343,7 @@ def ticket_asset(name: str, user=Depends(current)):
     if name == 'ticket-qr.png':
         image = QR_IMAGE if QR_IMAGE.is_file() else ASSETS / 'blank.png'
         return FileResponse(image, media_type='image/png', headers={'Cache-Control': 'no-store'})
-    allowed = {'final-ticket.png', 'speaker.png', *(f'flag-{i}.png' for i in range(10))}
+    allowed = {'preview-example.png', 'preview-front.png', 'preview-qr-page.png', 'final-ticket.png', 'speaker.png', *(f'flag-{i}.png' for i in range(10))}
     if name not in allowed:
         raise HTTPException(404, 'Изображение не найдено')
     return FileResponse(ASSETS / name, media_type='image/png')

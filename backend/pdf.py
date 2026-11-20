@@ -57,17 +57,17 @@ def pdf_bytes(tickets):
         d = date.fromisoformat(e['date'])
         when = f'{d.day} {months[d.month-1]} ({weekdays[d.weekday()]}) {e["time"]}'
         c.scale(page_width / layout_width, page_height / layout_height)
-        c.drawImage(str(ASSETS / 'final-ticket.png'), 0, 0, layout_width, layout_height)
-        draw_text(349, 236, f'БИЛЕТ № {t.number}', 29, 320)
-        name_lines = wrap_text(t.name, 23, 315, 'DestinationBI')
+        c.drawImage(str(ASSETS / 'preview-front.png'), 0, 0, layout_width, layout_height)
+        draw_text(333, 236, f'БИЛЕТ № {t.number}', 29, 320)
+        name_lines = wrap_text(t.name, 24, 315, 'DestinationBI')
         for i, line in enumerate(name_lines):
-            draw_text(349, 282 - (len(name_lines) - 1 - i) * 22, line, 23, 315, font='DestinationBI')
-        draw_text(260, 343, when, 23, 232, color=red, align='left')
-        draw_text(264, 369, e['venue'], 21, 236, align='left')
+            draw_text(340, 282 - (len(name_lines) - 1 - i) * 22, line, 24, 315, font='DestinationBI')
+        draw_text(260, 343, when, 24, 240, color=red, align='left')
+        draw_text(264, 373, e['venue'], 21, 236, align='left')
         address = f'{e["city"]}, {e["address"]}'
         address_lines = wrap_text(address, 14, 236, 'Destination')
         for i, line in enumerate(address_lines):
-            baseline = 389 if len(address_lines) == 1 else 383 + i * 14
+            baseline = 390 if len(address_lines) == 1 else 383 + i * 14
             draw_text(264, baseline, line, 14, 236, font='Destination', align='left')
         draw_text(715, 359, e['speaker'].upper(), 23, 224)
         if t.cancelled:
@@ -87,6 +87,9 @@ def pdf_bytes(tickets):
         if QR_IMAGE.is_file():
             c.drawImage(str(QR_IMAGE), page_width / 2 - 145, 130, 290, 290,
                         preserveAspectRatio=True, anchor='c', mask='auto')
+        else:
+            c.drawImage(str(ASSETS / 'approved-qr.png'), 456.6844, page_height - 603.2352,
+                        344.2295, 346.9838)
         c.showPage()
     c.save()
     return output.getvalue()

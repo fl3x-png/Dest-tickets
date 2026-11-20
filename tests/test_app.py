@@ -52,6 +52,7 @@ def test_first_batch_separate_event_and_pdf(admin):
     assert '20 декабря (вс) 11:00' in text
     assert len(reader.pages) == 2
     assert 'QR-код' in reader.pages[1].extract_text()
+    assert len(reader.pages[1].images) == 1
     assert float(reader.pages[0].mediabox.width) == 1254
     assert float(reader.pages[0].mediabox.height) == 705.75
     font_objects = reader.pages[0]['/Resources']['/Font']
