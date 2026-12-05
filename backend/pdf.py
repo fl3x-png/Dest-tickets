@@ -6,7 +6,7 @@ from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.colors import HexColor, white
+from reportlab.lib.colors import HexColor
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets' / 'ticket'
 QR_IMAGE = ASSETS.parents[1] / 'data' / 'ticket-qr.png'
@@ -72,24 +72,6 @@ def pdf_bytes(tickets):
         draw_text(715, 359, e['speaker'].upper(), 23, 224)
         if t.cancelled:
             draw_text(350, 422, 'ОТМЕНЁН', 22, 320, color=red)
-        c.showPage()
-        c.setFillColor(HexColor('#f5f7fa'))
-        c.rect(0, 0, page_width, page_height, fill=1, stroke=0)
-        c.setFillColor(red)
-        c.rect(page_width / 2 - 40, page_height - 95, 80, 4, fill=1, stroke=0)
-        c.setFillColor(navy)
-        c.setFont('DestinationBold', 34)
-        c.drawCentredString(page_width / 2, page_height - 150, 'QR-код')
-        c.setFillColor(white)
-        c.setStrokeColor(navy)
-        c.setLineWidth(1.75)
-        c.roundRect(page_width / 2 - 170, 105, 340, 340, 14, fill=1, stroke=1)
-        if QR_IMAGE.is_file():
-            c.drawImage(str(QR_IMAGE), page_width / 2 - 145, 130, 290, 290,
-                        preserveAspectRatio=True, anchor='c', mask='auto')
-        else:
-            c.drawImage(str(ASSETS / 'approved-qr.png'), 456.6844, page_height - 603.2352,
-                        344.2295, 346.9838)
         c.showPage()
     c.save()
     return output.getvalue()

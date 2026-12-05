@@ -47174,50 +47174,38 @@ function TicketPreview({ event, name, number }) {
   };
   const nameLines = wrap(name, 315, 23, 700, "italic");
   const addressLines = wrap(address, 236, 14, 400, "normal");
-  return /* @__PURE__ */ jsxs("div", { className: "current-ticket-preview", children: [
-    !event && name === "\u0418\u043C\u044F \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0430" ? /* @__PURE__ */ jsx("img", { className: "ticket-preview-page", src: "/api/ticket-assets/preview-example.png", width: "1254", height: "706", alt: "\u041E\u0431\u0440\u0430\u0437\u0435\u0446 \u0438\u043C\u0435\u043D\u043D\u043E\u0433\u043E \u0431\u0438\u043B\u0435\u0442\u0430" }) : /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 850 478", role: "img", "aria-label": `\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0431\u0438\u043B\u0435\u0442\u0430 \u2116 ${number}: ${name}`, children: [
-      /* @__PURE__ */ jsx("image", { href: "/api/ticket-assets/preview-front.png", width: "850", height: "478", preserveAspectRatio: "none" }),
-      /* @__PURE__ */ jsxs("g", { fill: "#0a2446", fontWeight: "700", children: [
-        /* @__PURE__ */ jsx("text", { x: "333", y: "236", textAnchor: "middle", fontSize: fit(title, 320, 29), children: title }),
-        nameLines.map((line, i) => /* @__PURE__ */ jsx(
-          "text",
-          {
-            x: "340",
-            y: 282 - (nameLines.length - 1 - i) * 22,
-            textAnchor: "middle",
-            fontStyle: "italic",
-            fontSize: fit(line, 315, 23, 700, "italic"),
-            children: line
-          },
-          i
-        )),
-        /* @__PURE__ */ jsx("text", { x: "260", y: "343", fill: "#ab1234", fontSize: fit(when, 232, 23), children: when }),
-        /* @__PURE__ */ jsx("text", { x: "264", y: "373", fontSize: fit(venue, 236, 21), children: venue }),
-        addressLines.map((line, i) => /* @__PURE__ */ jsx(
-          "text",
-          {
-            x: "264",
-            y: addressLines.length === 1 ? 390 : 385 + i * 12,
-            fontWeight: "400",
-            fontSize: fit(line, 236, 14, 400),
-            children: line
-          },
-          i
-        )),
-        /* @__PURE__ */ jsx("text", { x: "715", y: "359", textAnchor: "middle", fontSize: fit(speaker, 224, 23), children: speaker })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsx(
-      "img",
-      {
-        className: "ticket-preview-page",
-        src: "/api/ticket-assets/preview-qr-page.png",
-        width: "1254",
-        height: "706",
-        alt: "\u0412\u0442\u043E\u0440\u0430\u044F \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u044D\u0441\u043A\u0438\u0437\u0430 \u0441 QR-\u043A\u043E\u0434\u043E\u043C"
-      }
-    )
-  ] });
+  return /* @__PURE__ */ jsx("div", { className: "current-ticket-preview", children: !event && name === "\u0418\u043C\u044F \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0430" ? /* @__PURE__ */ jsx("img", { className: "ticket-preview-page", src: "/api/ticket-assets/preview-example.png", width: "1254", height: "706", alt: "\u041E\u0431\u0440\u0430\u0437\u0435\u0446 \u0438\u043C\u0435\u043D\u043D\u043E\u0433\u043E \u0431\u0438\u043B\u0435\u0442\u0430" }) : /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 850 478", role: "img", "aria-label": `\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0431\u0438\u043B\u0435\u0442\u0430 \u2116 ${number}: ${name}`, children: [
+    /* @__PURE__ */ jsx("image", { href: "/api/ticket-assets/preview-front.png", width: "850", height: "478", preserveAspectRatio: "none" }),
+    /* @__PURE__ */ jsxs("g", { fill: "#0a2446", fontWeight: "700", children: [
+      /* @__PURE__ */ jsx("text", { x: "333", y: "236", textAnchor: "middle", fontSize: fit(title, 320, 29), children: title }),
+      nameLines.map((line, i) => /* @__PURE__ */ jsx(
+        "text",
+        {
+          x: "340",
+          y: 282 - (nameLines.length - 1 - i) * 22,
+          textAnchor: "middle",
+          fontStyle: "italic",
+          fontSize: fit(line, 315, 23, 700, "italic"),
+          children: line
+        },
+        i
+      )),
+      /* @__PURE__ */ jsx("text", { x: "260", y: "343", fill: "#ab1234", fontSize: fit(when, 232, 23), children: when }),
+      /* @__PURE__ */ jsx("text", { x: "264", y: "373", fontSize: fit(venue, 236, 21), children: venue }),
+      addressLines.map((line, i) => /* @__PURE__ */ jsx(
+        "text",
+        {
+          x: "264",
+          y: addressLines.length === 1 ? 390 : 385 + i * 12,
+          fontWeight: "400",
+          fontSize: fit(line, 236, 14, 400),
+          children: line
+        },
+        i
+      )),
+      /* @__PURE__ */ jsx("text", { x: "715", y: "359", textAnchor: "middle", fontSize: fit(speaker, 224, 23), children: speaker })
+    ] })
+  ] }) });
 }
 function Login({ onLogin }) {
   const [error, setError] = useState(""), [busy, setBusy] = useState(false);

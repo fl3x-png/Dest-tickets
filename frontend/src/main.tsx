@@ -101,8 +101,6 @@ function TicketPreview({event, name, number}: {event?: Event; name: string; numb
     <text x="715" y="359" textAnchor="middle" fontSize={fit(speaker, 224, 23)}>{speaker}</text>
    </g>
   </svg>}
-  <img className="ticket-preview-page" src="/api/ticket-assets/preview-qr-page.png"
-   width="1254" height="706" alt="Вторая страница эскиза с QR-кодом"/>
  </div>;
 }
 

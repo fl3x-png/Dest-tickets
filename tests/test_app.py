@@ -50,20 +50,19 @@ def test_first_batch_separate_event_and_pdf(admin):
     text = reader.pages[0].extract_text()
     assert 'Иван Примеров' in text and 'БИЛЕТ № 1' in text and '0001' not in text and 'Тестовый город' in text
     assert '20 декабря (вс) 11:00' in text
-    assert len(reader.pages) == 2
-    assert 'QR-код' in reader.pages[1].extract_text()
-    assert len(reader.pages[1].images) == 1
+    assert len(reader.pages) == 1
+    assert 'QR-код' not in text
     assert float(reader.pages[0].mediabox.width) == 1254
     assert float(reader.pages[0].mediabox.height) == 705.75
     font_objects = reader.pages[0]['/Resources']['/Font']
     assert any('/FontFile2' in f.get_object().get('/FontDescriptor',{}) for f in font_objects.values() if '/FontDescriptor' in f.get_object())
     combined = admin.get(f"/api/batches/{batch['batch']}/pdf")
-    assert len(PdfReader(BytesIO(combined.content)).pages) == 6
+    assert len(PdfReader(BytesIO(combined.content)).pages) == 3
     zipped = admin.get(f"/api/batches/{batch['batch']}/zip")
     with ZipFile(BytesIO(zipped.content)) as z:
         assert len(z.namelist()) == 3
         assert z.namelist() == ['1. Иван Примеров.pdf', '2. Анна Примерова.pdf', '3. Алексей Примеров.pdf']
-        assert all(z.read(n).startswith(b'%PDF') for n in z.namelist())
+        assert all(len(PdfReader(BytesIO(z.read(n))).pages) == 1 for n in z.namelist())
 
 def test_idempotency_payload_conflict_and_cancel_number(admin):
     e = event(admin); key=str(uuid4())
@@ -133,7 +132,7 @@ def test_unicode_search_csv_and_long_name(admin):
     export=admin.get('/api/tickets/export').content.decode('utf-8-sig')
     assert "'=FORMULA" in export
     pdf=admin.get(f"/api/tickets/{b['tickets'][0]['id']}/pdf").content
-    assert len(PdfReader(BytesIO(pdf)).pages)==2
+    assert len(PdfReader(BytesIO(pdf)).pages)==1
 
 def test_login_limit_and_browser_origin():
     c=TestClient(app)
